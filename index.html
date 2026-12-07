@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testpoint — gadgets for people who open things</title>
+<meta name="description" content="Testpoint: a small Swiss shop for RFID tools, software defined radios, ESP32 handhelds and bench gear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%2314151a'/%3E%3Ccircle cx='16.5' cy='23.5' r='7.6' fill='none' stroke='%23b6f23a' stroke-width='3.4'/%3E%3Ccircle cx='16.5' cy='23.5' r='2.4' fill='%23b6f23a'/%3E%3Cpath d='M32 8L21.6 18.4' stroke='white' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body data-page="home">
+<div id="hdr"></div>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-tile" id="hero">
+      <div class="bgA"></div><div class="bgB" style="opacity:0"></div>
+      <div class="hero-text">
+        <span class="chip" style="align-self:flex-start"><i></i><span id="disp"></span></span>
+        <h1 class="display">Gadgets for people who open things.</h1>
+        <p class="lede">RFID tools, radios, pocket computers and bench gear. Tested in Switzerland, shipped from Brugg.</p>
+        <div class="hero-cta">
+          <a class="btn" href="shop.html">Shop all gadgets<span class="knob"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="link" id="hero-link" href="#">Details<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-canvas" id="hero-canvas"></div>
+        <div class="drag-hint"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></i>Drag to turn</div>
+        <div class="picker" id="picker"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><div><h2 class="display">Find your gadget.</h2><p>Four shelves, from card readers to soldering irons.</p></div></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><div><h2 class="display">Popular right now.</h2></div><a class="link" href="shop.html">See all gadgets<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="grid" id="popular"></div>
+  </section>
+
+  <section class="trust">
+    <div><span class="ti"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg></span><p style="margin:0"><b>Ships the same day</b><span>Order by 16:00, free from CHF 100.</span></p></div>
+    <div><span class="ti"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></span><p style="margin:0"><b>30-day returns</b><span>Unused gadgets can come back, no questions.</span></p></div>
+    <div><span class="ti"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><p style="margin:0"><b>Tested before it ships</b><span>Every device is powered on and flashed once.</span></p></div>
+  </section>
+</main>
+<div id="ftr"></div>
+<script src="assets/data.js?v=12"></script>
+<script src="assets/app.js?v=12"></script>
+<script src="assets/home.js?v=12"></script>
+<script type="module" src="assets/three3d.js?v=12"></script>
+</body>
+</html>
