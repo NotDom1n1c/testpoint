@@ -14,12 +14,8 @@
       return;
     }
     var world = TP.world(lines[0].p);
-    $('#c-root').innerHTML = '<div class="cart"><div><div id="lines">' + lines.map(function (l) {
-      return '<div class="line"><a class="limg ' + TP.world(l.p) + '" href="product.html?id=' + l.p.id + '">' + TP.shot(l.p) + '</a>' +
-        '<div><a class="lname" href="product.html?id=' + l.p.id + '">' + l.p.name + '</a><div class="lmeta">' + TP.chf(l.p.price) + ' each</div></div>' +
-        '<span class="qty sm" data-id="' + l.p.id + '"><button data-d="-1" aria-label="Less">−</button><input value="' + l.q + '" inputmode="numeric" aria-label="Quantity"><button data-d="1" aria-label="More">+</button></span>' +
-        '<span class="price">' + TP.chf(l.p.price * l.q) + '</span><button class="x" data-rm="' + l.p.id + '" aria-label="Remove">' + TP.ic('x') + '</button></div>';
-    }).join('') + '</div>' +
+    $('#c-root').innerHTML = '<div class="cart"><div><div class="cart-sec-h"><h2 class="display">In your cart</h2><a href="shop.html">Keep shopping</a></div>' +
+      '<div class="cgrid" id="lines">' + lines.map(function (l) { return TP.cartCard(l.p, l.q); }).join('') + '</div>' +
       '<div class="form-box"><h2 class="display">Delivery</h2><p class="muted" style="margin:0">Swiss addresses only. This is a demo shop, nothing is sent or charged.</p>' +
       '<form class="form" id="form" autocomplete="on">' +
       '<label>First name<input name="fn" required autocomplete="given-name"></label>' +
@@ -30,7 +26,8 @@
       '<label>Town<input name="town" required autocomplete="address-level2"></label>' +
       '<div class="pay"><label><input type="radio" name="pay" value="twint" checked> TWINT</label><label><input type="radio" name="pay" value="invoice"> Invoice, 30 days</label></div>' +
       '</form></div></div>' +
-      '<aside class="summary ' + world + '"><h3 class="display">Summary</h3>' +
+      '<aside class="summary clean"><h3 class="display">Summary</h3>' +
+      '<div class="sum-items">' + lines.map(function (l) { return '<span class="' + TP.world(l.p) + '">' + TP.shot(l.p) + (l.q > 1 ? '<b>' + l.q + '</b>' : '') + '</span>'; }).join('') + '</div>' +
       '<div class="sum"><span>Subtotal</span><span class="price">' + TP.chf(t.sub) + '</span></div>' +
       '<div class="sum"><span>Shipping (A-Post)</span><span class="price">' + (t.ship ? TP.chf(t.ship) : 'Free') + '</span></div>' +
       '<div class="free">' + (t.sub >= TP.FREE ? 'Free shipping unlocked' : TP.chf(TP.FREE - t.sub) + ' more for free shipping') + '<div class="track"><i style="width:' + Math.min(100, t.sub / TP.FREE * 100) + '%"></i></div></div>' +

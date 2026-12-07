@@ -148,23 +148,28 @@
   /* ---------- drawer + palette shell ---------- */
   function shell() {
     var d = document.createElement('div');
-    d.innerHTML = '<div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-label="Cart"><div class="drawer-h"><h3 class="display" style="font-size:28px">Your cart</h3><button class="x" id="dr-close" aria-label="Close">' + TP.ic('x') + '</button></div><div class="drawer-b" id="dr-b"></div><div class="drawer-f" id="dr-f"></div></aside>' +
+    d.innerHTML = '<div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-label="Cart"><div class="drawer-h"><h3 class="display" style="font-size:28px">Your cart<span class="hc"></span></h3><button class="x" id="dr-close" aria-label="Close">' + TP.ic('x') + '</button></div><div class="drawer-b" id="dr-b"></div><div class="drawer-f" id="dr-f"></div></aside>' +
       '<div class="pal" id="pal"><div class="pal-box" role="dialog" aria-label="Search"><div class="pal-in">' + TP.ic('search') + '<input id="pal-q" placeholder="Search gadgets, chips or frequencies" autocomplete="off"><kbd>esc</kbd></div><div class="pal-res" id="pal-res"></div></div></div>' +
       '<div class="toast" id="toast"></div>';
     document.body.appendChild(d);
   }
   var justAdded = null;
+  /* cart item card: same look as the shop cards, with a stepper instead of the add button */
+  TP.cartCard = function (p, q, just, small) {
+    return '<article class="ccard' + (just ? ' just' : '') + '"><a class="card-img ' + TP.world(p) + '" href="product.html?id=' + p.id + '" aria-label="' + TP.esc(p.name) + '">' + TP.shot(p) + '</a>' +
+      '<button class="rmx" data-rm="' + p.id + '" aria-label="Remove ' + TP.esc(p.name) + '">' + TP.ic('x') + '</button>' +
+      '<div class="cb">' + (small ? '' : '<span class="maker">' + p.maker + '</span>') + '<a class="name" href="product.html?id=' + p.id + '">' + p.name + '</a>' +
+      '<div class="crow"><div><span class="price">' + TP.chf(p.price * q) + '</span>' + (q > 1 && !small ? '<span class="each">' + TP.chf(p.price) + ' each</span>' : '') + '</div>' +
+      '<span class="step' + (small ? ' sm' : '') + '" data-id="' + p.id + '"><button data-d="-1" aria-label="Less">−</button><input value="' + q + '" inputmode="numeric" aria-label="Quantity"><button data-d="1" aria-label="More">+</button></span></div></div></article>';
+  };
   function renderDrawer() {
     var lines = TP.store.lines(), sub = TP.store.subtotal();
     if (!lines.length) {
       $('#dr-b').innerHTML = '<div class="d-empty"><p>Nothing in here yet.</p><a class="btn sm" href="shop.html">Browse gadgets<span class="knob">' + TP.ic('arrow') + '</span></a></div>';
-      $('#dr-f').innerHTML = ''; return;
+      $('#dr-f').innerHTML = ''; $('#drawer .hc').textContent = ''; return;
     }
-    $('#dr-b').innerHTML = lines.map(function (l) {
-      return '<div class="dl' + (l.p.id === justAdded ? ' just' : '') + '"><a class="limg ' + TP.world(l.p) + '" href="product.html?id=' + l.p.id + '">' + TP.shot(l.p) + '</a>' +
-        '<div><a class="lname" href="product.html?id=' + l.p.id + '">' + l.p.name + '</a><div class="lmeta"><span class="qty sm" data-id="' + l.p.id + '"><button data-d="-1" aria-label="Less">−</button><input value="' + l.q + '" inputmode="numeric" aria-label="Quantity"><button data-d="1" aria-label="More">+</button></span><button class="rm" data-rm="' + l.p.id + '">Remove</button></div></div>' +
-        '<span class="price">' + TP.chf(l.p.price * l.q) + '</span></div>';
-    }).join('');
+    $('#dr-b').innerHTML = '<div class="dgrid">' + lines.map(function (l) { return TP.cartCard(l.p, l.q, l.p.id === justAdded, true); }).join('') + '</div>';
+    $('#drawer .hc').textContent = TP.store.count() + (TP.store.count() === 1 ? ' item' : ' items');
     var left = TP.FREE - sub;
     $('#dr-f').innerHTML = '<div class="sum" style="font-size:17px"><b>Subtotal</b><b class="price">' + TP.chf(sub) + '</b></div>' +
       '<div class="freebar">' + (left > 0 ? TP.chf(left) + ' more and shipping is free' : 'Shipping is free') + '<div class="track"><i style="width:' + Math.min(100, sub / TP.FREE * 100) + '%"></i></div></div>' +
@@ -177,12 +182,12 @@
   TP.qtyHandler = function (root, after) {
     root.addEventListener('click', function (e) {
       var b = e.target.closest('[data-d]');
-      if (b) { var id = b.closest('.qty').dataset.id; TP.store.setQty(id, (TP.store.cart()[id] || 0) + +b.dataset.d); after && after(); return; }
+      if (b) { var id = b.closest('.qty, .step').dataset.id; TP.store.setQty(id, (TP.store.cart()[id] || 0) + +b.dataset.d); after && after(); return; }
       var rm = e.target.closest('[data-rm]');
       if (rm) { TP.store.setQty(rm.dataset.rm, 0); after && after(); }
     });
     root.addEventListener('change', function (e) {
-      var w = e.target.closest('.qty'); if (!w || !w.dataset.id) return;
+      var w = e.target.closest('.qty, .step'); if (!w || !w.dataset.id) return;
       TP.store.setQty(w.dataset.id, parseInt(e.target.value, 10) || 0); after && after();
     });
   };
