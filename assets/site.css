@@ -482,3 +482,94 @@ img.shot.ready { opacity: 1; transform: none; }
 .drawer-f { border-top: 1px solid var(--line); }
 .drawer-h .hc { font-size: 15px; color: var(--ink-3); font-weight: 400; margin-left: 8px; letter-spacing: 0; }
 @media (max-width: 800px) { .cgrid { gap: 24px 12px; } .ccard .crow { flex-direction: column; align-items: flex-start; gap: 8px; } .ccard .name { font-size: 16px; } }
+
+/* =========================================================================
+   SHAPE SYSTEM v6 — no capsules. Primary actions = sharp block with one 45° cut
+   corner (same cut as the chip logo and the stencil letters). Everything else:
+   small calm radius. Bottom sections are full-width bands, not rounded blocks.
+   ========================================================================= */
+:root { --cut: 14px; --r-ctl: 10px; --r-tile: 22px; }
+.cutc { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
+
+/* primary button: cut-corner block, arrow without a circle */
+.btn { border-radius: 0; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); padding: 0 26px 0 24px; gap: 18px; height: 56px; font-weight: 600; letter-spacing: .005em; }
+.btn .knob { width: auto; height: auto; border-radius: 0; background: none; color: inherit; }
+.btn .knob .ic { width: 20px; height: 20px; }
+.btn:hover .knob { transform: translateX(4px); }
+.btn:hover { background: #26282e; }
+.btn.sm { height: 46px; padding: 0 20px 0 18px; --cut: 11px; }
+.btn.sm .knob { width: auto; height: auto; }
+.btn.ghost { background: var(--surf); box-shadow: none; }
+.btn.ghost .knob { background: none; color: var(--ink); }
+
+/* cart button top right: dark cut-corner block, bag + label + count behind a divider */
+.cartbtn { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 16px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); transition: background .2s; }
+.cartbtn:hover { background: #26282e; }
+.cartbtn .ic { width: 19px; height: 19px; }
+.cartbtn .n { font: 600 13px var(--mono); padding-left: 12px; margin-left: 2px; box-shadow: -1px 0 0 rgba(255, 255, 255, .25); min-width: 22px; text-align: left; }
+.cartbtn.bump { animation: bump .5s var(--ease); }
+@media (max-width: 720px) { .cartbtn .lbl { display: none; } .cartbtn { padding: 0 14px 0 12px; height: 44px; } }
+
+/* header controls */
+.search { border-radius: 12px; height: 48px; padding: 0 5px 0 18px; }
+.search .go { border-radius: 9px; width: 38px; height: 38px; }
+.nav a { border-radius: 8px; }
+.icon-btn { border-radius: 10px; }
+.icon-btn .count { border-radius: 5px; }
+
+/* small parts */
+.chip { border-radius: 8px; }
+.badge-new { border-radius: 6px; }
+.add { border-radius: 12px; }
+.add:hover { transform: none; background: #26282e; }
+.add:hover .ic { transform: rotate(90deg); }
+.add .ic { transition: transform .3s var(--ease); }
+.wish, .ccard .rmx { border-radius: 10px; }
+.ccard .rmx:hover { transform: none; }
+.step { border-radius: 10px; }
+.step button { border-radius: 7px; }
+.qty { border-radius: 12px; }
+.qty button { border-radius: 8px; }
+.pd-sub button { border-radius: 10px; }
+.inbox li { border-radius: 8px; }
+.freq span { border-radius: 8px; }
+.pill { border-radius: 10px; }
+.sel { border-radius: 12px; }
+.active-f button { border-radius: 8px; }
+.form input { border-radius: 12px; margin-left: 0; }
+.form label { padding-left: 0; }
+.pay label { border-radius: 12px; }
+.range input { border-radius: 10px; }
+.pal-in { border-radius: 14px; }
+.pal-in kbd { border-radius: 6px; }
+.pal-sug a { border-radius: 8px; }
+.toast { border-radius: 10px; }
+.pick { border-radius: 16px; }
+.pick .pi { border-radius: 10px; }
+.drag-hint i { border-radius: 8px; }
+.cat .arrow { border-radius: 12px; }
+.cat:hover .arrow { transform: translateX(3px); }
+.fbtn .n, .ctrl .n { border-radius: 5px; }
+.sum-items span b { border-radius: 5px; }
+.free .track, .freebar .track, .free .track i, .freebar .track i { border-radius: 2px; }
+.toggle input { border-radius: 7px; }
+.toggle input::after { border-radius: 5px; }
+
+/* surfaces: calmer radius */
+.hero-tile { border-radius: 28px; }
+.cat { border-radius: var(--r-tile); }
+.card-img, .ccard .card-img { border-radius: var(--r-tile); }
+.dgrid .card-img { border-radius: 16px; }
+.pd-stage { border-radius: 28px; }
+.buybox, .specs, .summary, .form-box, .fpanel, .empty, .note { border-radius: 18px; }
+.drawer { border-radius: 18px; }
+.pal-box { border-radius: 20px; }
+.cmp .cimg, .cmp-add { border-radius: var(--r-tile); }
+.done { border-radius: 24px; }
+
+/* bottom: trust strip as a full-width hairline band, footer as a full-bleed band */
+.trust { border-radius: 0; background: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 120px; }
+.trust div + div { box-shadow: -1px 0 0 var(--line); }
+.trust .ti { border-radius: 12px; background: var(--surf); }
+.ftr { margin: 120px 0 0; border-radius: 0; }
+@media (max-width: 860px) { .trust div + div { box-shadow: 0 -1px 0 var(--line); } }

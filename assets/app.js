@@ -133,7 +133,7 @@
       '<div class="hdr-r">' +
       '<a class="icon-btn hide-s" href="shop.html?wish=1" aria-label="Wishlist" title="Wishlist">' + TP.ic('heart') + '<span class="count" id="wish-count"></span></a>' +
       '<a class="icon-btn hide-s" href="compare.html" aria-label="Compare" title="Compare">' + TP.ic('compare') + '<span class="count" id="cmp-count"></span></a>' +
-      '<button class="cart-pill" id="open-cart" aria-label="Cart"><span class="lbl">Cart</span><span class="n" id="cart-count">0</span></button>' +
+      '<button class="cartbtn" id="open-cart" aria-label="Cart"><svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg><span class="lbl">Cart</span><span class="n" id="cart-count">0</span></button>' +
       '</div></div></header>';
   }
   function footer() {
