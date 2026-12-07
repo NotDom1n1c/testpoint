@@ -11,7 +11,7 @@
   --lime: #b6f23a;
   --ok: #2f9d57;
   --low: #d98a00;
-  --g-handheld: linear-gradient(150deg, #fff1f4 0%, #ffcbd8 55%, #ffa1b8 100%);
+  --g-handheld: linear-gradient(150deg, #f4fcdc 0%, #d9f68f 55%, #b9ea4c 100%);
   --g-rfid: linear-gradient(150deg, #e3faf2 0%, #aeeed8 55%, #74d8b6 100%);
   --g-radio: linear-gradient(150deg, #f3efff 0%, #d6caff 55%, #b39cff 100%);
   --g-bench: linear-gradient(150deg, #fff8da 0%, #ffe589 55%, #ffcc33 100%);
@@ -50,8 +50,8 @@ img.shot.ready { opacity: 1; transform: none; }
 .hdr.scrolled { box-shadow: 0 1px 0 var(--line); }
 .hdr .wrap { display: grid; grid-template-columns: auto auto 1fr auto; gap: 28px; align-items: center; height: 80px; }
 .logo { display: flex; align-items: center; gap: 12px; }
-.logo-mark { height: 40px; width: auto; flex: none; transition: transform .5s var(--ease); transform-origin: 30% 60%; }
-.logo:hover .logo-mark { transform: rotate(-8deg) translateX(2px); }
+.logo-mark { height: 40px; width: auto; flex: none; transition: transform .5s var(--ease); transform-origin: 50% 50%; }
+.logo:hover .logo-mark { transform: translateY(-2px) rotate(-6deg); }
 .logo-word { height: 20px; width: auto; display: block; }
 .mark-chip { width: 52px; height: 44px; border-radius: 14px; background: #fff; display: grid; place-items: center; }
 .ftr .logo-word { height: 24px; }
