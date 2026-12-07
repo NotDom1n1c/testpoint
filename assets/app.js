@@ -133,7 +133,7 @@
       '<div class="hdr-r">' +
       '<a class="icon-btn hide-s" href="shop.html?wish=1" aria-label="Wishlist" title="Wishlist">' + TP.ic('heart') + '<span class="count" id="wish-count"></span></a>' +
       '<a class="icon-btn hide-s" href="compare.html" aria-label="Compare" title="Compare">' + TP.ic('compare') + '<span class="count" id="cmp-count"></span></a>' +
-      '<button class="cartbtn" id="open-cart" aria-label="Cart"><svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg><span class="lbl">Cart</span><span class="n" id="cart-count">0</span></button>' +
+      '<button class="cartchip" id="open-cart" aria-label="Cart"><i class="pins t"></i><i class="pins b"></i><i class="p1"></i><svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg><span class="lbl">Cart</span><span class="led" id="cart-count">00</span></button>' +
       '</div></div></header>';
   }
   function footer() {
@@ -202,8 +202,12 @@
       if ((TP.store.cart()[id] || 0) + q > p.stock) TP.toast('Only ' + p.stock + ' in stock.');
       TP.store.add(id, q);
       if (a.classList.contains('add')) { a.classList.add('done'); a.innerHTML = TP.ic('check'); setTimeout(function () { a.classList.remove('done'); a.innerHTML = TP.ic('plus'); }, 1400); }
-      var pill = $('#open-cart'); pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
-      TP.openCart(id);
+      var pill = $('#open-cart');
+      TP.cartHit = function () { pill.classList.add('bump'); setTimeout(function () { pill.classList.remove('bump'); }, 700); };
+      // with the circuit visible, a signal runs from the button into the cart chip first, then the drawer opens
+      var delay = TP.circuit ? TP.circuit.send(a) : 0;
+      if (!delay) TP.cartHit();
+      setTimeout(function () { TP.openCart(id); }, delay ? delay + 230 : 0);
     }
     var w = e.target.closest('[data-wish]');
     if (w) { e.preventDefault(); TP.toast(TP.store.toggleWish(w.dataset.wish) ? 'Saved to your wishlist' : 'Removed from your wishlist'); }
@@ -293,7 +297,9 @@
     });
     addEventListener('scroll', function () { $('#hdr-el').classList.toggle('scrolled', scrollY > 8); }, { passive: true });
     function counts() {
-      $('#cart-count').textContent = TP.store.count();
+      var cn = TP.store.count(), led = $('#cart-count');
+      led.textContent = cn < 10 ? '0' + cn : cn > 99 ? '99' : cn;
+      led.classList.toggle('lit', cn > 0);
       $('#wish-count').textContent = TP.store.wish().length || ''; $('#cmp-count').textContent = TP.store.cmp().length || '';
       if ($('#drawer').classList.contains('on')) renderDrawer();
       TP.syncMarks();
