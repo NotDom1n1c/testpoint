@@ -6,7 +6,7 @@
     root.innerHTML = '<div class="page-h"><h1 class="display">Not on the shelf.</h1></div><div class="empty"><p>This gadget does not exist (anymore).</p><a class="btn sm" href="shop.html">Back to the shop<span class="knob">' + TP.ic('arrow') + '</span></a></div>';
     return;
   }
-  document.title = p.name + ' — Testpoint';
+  document.title = p.name + ' — Ferret';
   var related = TP.products.filter(function (q) { return q.id !== p.id && q.jobs.some(function (j) { return p.jobs.indexOf(j) >= 0; }); })
     .sort(function (a, b) { return (b.cat === p.cat) - (a.cat === p.cat); }).slice(0, 4);
   var mode = { trx: 'TX + RX', rx: 'receive', rw: 'read / emulate' };

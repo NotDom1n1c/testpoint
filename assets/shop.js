@@ -22,11 +22,13 @@
     return true;
   }
   function nFilters() { return S.job.length + S.band.length + (S.min !== '' || S.max !== '' ? 1 : 0) + (S.stock ? 1 : 0) + (S.wish ? 1 : 0); }
+  var REP = { handheld: 't-embed-cc1101', rfid: 'chameleon-ultra', radio: 'hackrf-one', bench: 'pico-2w' };
   function pills() {
     var all = TP.products.filter(function (p) { return match(p, 'cat'); }).length;
-    $('#cat-pills').innerHTML = '<button class="pill' + (S.cat ? '' : ' on') + '" data-cat="">All<sup>' + all + '</sup></button>' + TP.categories.map(function (c) {
+    var mini = TP.categories.map(function (c) { return '<i class="w-' + c.id + '"></i>'; }).join('');
+    $('#cat-pills').innerHTML = '<button class="tab' + (S.cat ? '' : ' on') + '" data-cat=""><span class="tthumb all">' + mini + '</span><span class="tl"><b>All</b><span>' + all + ' gadgets</span></span></button>' + TP.categories.map(function (c) {
       var n = TP.products.filter(function (p) { return p.cat === c.id && match(p, 'cat'); }).length;
-      return '<button class="pill' + (S.cat === c.id ? ' on' : '') + '" data-cat="' + c.id + '"><span class="dot" style="background:' + TP.catColor[c.id] + '"></span>' + c.name + '<sup>' + n + '</sup></button>';
+      return '<button class="tab' + (S.cat === c.id ? ' on' : '') + '" data-cat="' + c.id + '"><span class="tthumb w-' + c.id + '">' + TP.shot(TP.byId(REP[c.id])) + '</span><span class="tl"><b>' + c.name + '</b><span>' + n + (n === 1 ? ' gadget' : ' gadgets') + '</span></span></button>';
     }).join('');
   }
   function panel() {
@@ -59,14 +61,15 @@
     }[S.sort];
     list.sort(srt);
     var title = S.wish ? 'Wishlist' : S.cat ? TP.catName(S.cat) : S.q ? 'Search' : 'All gadgets';
-    $('#title').firstChild.nodeValue = title; $('#crumb').textContent = title; document.title = title + ' — Testpoint';
-    $('#count').textContent = list.length;
+    $('#title').firstChild.nodeValue = title; $('#crumb').textContent = title; document.title = title + ' — Ferret';
+    $('#count').textContent = list.length + (list.length === 1 ? ' gadget' : ' gadgets');
     $('#sort').value = S.sort;
     pills(); panel(); active();
+    $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === (S.cat ? 'shop.html?cat=' + S.cat : 'shop.html')); });
     $('#results').innerHTML = list.length ? '<div class="grid">' + list.map(TP.card).join('') + '</div>' :
       '<div class="empty"><h3 class="display">Nothing matches.</h3><p>' + (S.wish ? 'Your wishlist is empty. Tap the heart on any gadget to save it.' : 'Try removing a filter.') + '</p><button class="btn sm" id="empty-clear">Show all gadgets<span class="knob">' + TP.ic('arrow') + '</span></button></div>';
     var ec = $('#empty-clear'); if (ec) ec.onclick = clearAll;
-    TP.syncMarks(); TP.refresh($('#results'));
+    TP.syncMarks(); TP.refresh();
   }
   function push() {
     var u = new URLSearchParams();

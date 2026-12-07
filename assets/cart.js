@@ -8,7 +8,7 @@
   function render() {
     if (placed) return;
     var lines = TP.store.lines(), t = totals(), n = TP.store.count();
-    $('#c-n').textContent = n ? n : '';
+    $('#c-n').textContent = n ? n + (n === 1 ? ' item' : ' items') : '';
     if (!lines.length) {
       $('#c-root').innerHTML = '<div class="empty"><h3 class="display">Your cart is empty.</h3><p>Plenty of gadgets waiting on the shelf.</p><a class="btn sm" href="shop.html">Browse gadgets<span class="knob">' + TP.ic('arrow') + '</span></a></div>';
       return;
@@ -43,7 +43,7 @@
     $('#form').addEventListener('submit', function (e) {
       e.preventDefault();
       var f = e.target, t2 = totals(), cnt = TP.store.count(), first = f.fn.value.trim(), pay = f.pay.value, w = world;
-      var id = 'TP-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.floor(1000 + Math.random() * 9000);
+      var id = 'FR-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.floor(1000 + Math.random() * 9000);
       placed = true; TP.store.clear();
       $('#c-n').textContent = ''; $('#c-title').firstChild.nodeValue = 'Thank you';
       $('#c-root').innerHTML = '<div class="done ' + w + '"><span class="chip">Order ' + id + '</span><h2 class="display">Thanks, ' + TP.esc(first) + '.</h2><p style="font-size:18px">' + cnt + (cnt === 1 ? ' gadget' : ' gadgets') + ' for ' + TP.chf(t2.total) + ', paid by ' + (pay === 'twint' ? 'TWINT' : 'invoice') + '. ' + TP.dispatch().text + '.</p><p style="color:var(--ink-2)">Demo shop: no order was sent and nothing was charged.</p><a class="btn sm" href="shop.html" style="margin-top:10px">Keep browsing<span class="knob">' + TP.ic('arrow') + '</span></a></div>';

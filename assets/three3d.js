@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const TP = window.TP;
-const VER = 'v8';
+const VER = 'v9';
 
 /* thickness (mm) and colourway per product */
 const LOOK = {
@@ -47,7 +47,7 @@ function screenTex(kind, w, h) {
     const gr = g.createLinearGradient(0, 0, c.width, c.height);
     gr.addColorStop(0, kind === 'oled' ? '#050506' : '#0f1418'); gr.addColorStop(1, '#050607');
     g.fillStyle = gr; g.fillRect(0, 0, c.width, c.height);
-    const acc = kind === 'oled' ? '#e9eef0' : '#b6f23a';
+    const acc = kind === 'oled' ? '#e9eef0' : '#ff8a4c';
     g.fillStyle = acc; g.fillRect(c.width * .07, c.height * .14, c.width * .3, c.height * .08);
     g.globalAlpha = .55; g.fillStyle = '#e8eef2';
     for (let i = 0; i < 3; i++) g.fillRect(c.width * .07, c.height * (.34 + i * .14), c.width * (.62 - i * .14), Math.max(2, c.height * .045));
@@ -114,7 +114,7 @@ function buildModel(p) {
       const [, cx, cy, r] = e;
       const kn = cyl(r, r * 1.02, 7, mat('knob', () => std('#2e3035', 0.38, 0.55)), 48); at(kn, cx, cy, top + 3.5);
       const cap = cyl(r * 0.72, r * 0.72, 0.6, mat('knobcap', () => std('#3a3d43', 0.25, 0.7)), 48); at(cap, cx, cy, top + 7.2);
-      const mk = box(0.9, 0.4, r * 0.35, mat('lime', () => std('#b6f23a', 0.4, 0, { emissive: '#7fb012', emissiveIntensity: 0.4 }))); at(mk, cx, cy - r * 0.5, top + 7.5);
+      const mk = box(0.9, 0.4, r * 0.35, mat('lime', () => std('#ff6a2c', 0.4, 0, { emissive: '#ff4a1f', emissiveIntensity: 0.4 }))); at(mk, cx, cy - r * 0.5, top + 7.5);
     } else if (k === 'dpad') {
       const [, cx, cy, r] = e;
       const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 0.68, r * 0.3, 16, 48), mat('dpad-' + p.id, () => std('#ec8a2e', 0.45))); ring.rotation.x = -Math.PI / 2; ring.castShadow = true;
@@ -181,7 +181,7 @@ function buildModel(p) {
       const [, x, y, n, pitch] = e;
       for (let i = 0; i < n; i++) {
         const on = i === 0;
-        const m = on ? mat('led-on', () => std('#b6f23a', .3, 0, { emissive: '#b6f23a', emissiveIntensity: 1.4 })) : mat('led-off', () => std('#4a4d52', .3));
+        const m = on ? mat('led-on', () => std('#ff6a2c', .3, 0, { emissive: '#ff4a1f', emissiveIntensity: 1.4 })) : mat('led-off', () => std('#4a4d52', .3));
         at(new THREE.Mesh(new THREE.SphereGeometry(0.7, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), m), x + i * pitch, y, top);
       }
     } else if (k === 'nfc') {

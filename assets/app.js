@@ -26,7 +26,7 @@
   TP.shot = function (p) { return '<img class="shot" data-shot="' + p.id + '" src="' + BLANK + '" alt="' + TP.esc(p.name) + '">'; };
   TP.refresh = function (root) { if (window.TP3) window.TP3.fill(root); };
   TP.world = function (p) { return 'w-' + p.cat; };
-  TP.catColor = { handheld: '#b9ea4c', rfid: '#74d8b6', radio: '#b39cff', bench: '#ffcc33' };
+  TP.catColor = { handheld: '#ffa1b8', rfid: '#74d8b6', radio: '#b39cff', bench: '#ffcc33' };
 
   TP.chf = function (n) {
     var whole = Math.floor(n + 1e-9), cents = Math.round((n - whole) * 100);
@@ -95,18 +95,38 @@
     return { open: false, text: 'Ships ' + day + ' from Brugg' };
   };
 
-  /* ---------- logo: a probe touching a test pad ---------- */
-  var MARK = '<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#14151a"/>' +
-    '<circle cx="16.5" cy="23.5" r="7.6" fill="none" stroke="#b6f23a" stroke-width="3.4"/><circle cx="16.5" cy="23.5" r="2.4" fill="#b6f23a"/>' +
-    '<path d="M32 8L21.6 18.4" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="8" r="2.6" fill="#fff"/></svg>';
-  TP.MARK = MARK;
+  /* ---------- logo: faceted ferret head (bandit mask, orange eye) + stencil wordmark with "opened" letters ---------- */
+  var FACETS = [
+    ['M12.5 9.5C10 9.5 8.5 11.5 9 14L15.5 13.2C15.6 11 14.5 9.5 12.5 9.5Z', '#2c2e33'],
+    ['M9 14L15.5 13.2L27 13.6L35 18L8 23Z', '#34373c'],
+    ['M8 23L35 18L33.5 23.2L10.5 26.5Z', '#121315'],
+    ['M35 18L46.5 24.4L33.5 23.2Z', '#c9cbcf'],
+    ['M46.5 24.4L44.6 27.6L33.5 23.2Z', '#e9eaec'],
+    ['M33.5 23.2L44.6 27.6L35 29.6L28 28.4Z', '#f4f4f5'],
+    ['M10.5 26.5L33.5 23.2L28 28.4L19 33Z', '#dadbde'],
+    ['M8 23L10.5 26.5L19 33L14.5 36.5L7.5 30Z', '#26282c']
+  ];
+  var MARK = '<svg class="logo-mark" viewBox="6 8 42 30" aria-hidden="true">' + FACETS.map(function (f) { return '<path d="' + f[0] + '" fill="' + f[1] + '"/>'; }).join('') +
+    '<circle cx="27.6" cy="20.6" r="2.3" fill="#ff4a1f"/><circle cx="28.3" cy="19.9" r=".65" fill="#fff"/><circle cx="46.1" cy="25.1" r="1.25" fill="#141518"/></svg>';
+  var GL = {
+    F: [15, 'M0 0H12L15 3V5H5V20H2.6L0 17.4ZM6.4 8.6H13V12.6H6.4Z'],
+    E: [16, 'M0 0H13L16 3V5H5V15H16V20H2.6L0 17.4ZM6.4 7.7H14V12.3H6.4Z'],
+    R: [17.4, 'M0 0H5V20H2.6L0 17.4ZM6.4 0H13L17 4V9.4L14.3 12.1L17.4 20H11.8L9 13.6H6.4V8.6H11.2L12 7.8V5.8L11.2 5H6.4Z'],
+    T: [17, 'M0 0H14L17 3V5H0ZM6 6.4H11V20H8.6L6 17.4Z']
+  };
+  function wordmark(color) {
+    var x = 0, d = '';
+    'FERRET'.split('').forEach(function (ch) { d += '<path transform="translate(' + x + ' 0)" d="' + GL[ch][1] + '"/>'; x += GL[ch][0] + 2.4; });
+    return '<svg class="logo-word" viewBox="0 0 ' + (x - 2.4) + ' 20" aria-label="Ferret" role="img"><g fill="' + color + '" fill-rule="evenodd">' + d + '</g></svg>';
+  }
+  TP.MARK = MARK; TP.wordmark = wordmark;
 
   function header(page) {
     var nav = [['shop.html', 'Shop', 'shop'], ['shop.html?cat=handheld', 'Handhelds', 'handheld'], ['shop.html?cat=rfid', 'RFID & NFC', 'rfid'], ['shop.html?cat=radio', 'Radio', 'radio'], ['compare.html', 'Compare', 'compare']];
     var cat = new URLSearchParams(location.search).get('cat');
     var on = page === 'shop' && cat ? cat : page;
     return '<header class="hdr" id="hdr-el"><div class="wrap">' +
-      '<a class="logo" href="index.html" aria-label="Testpoint home">' + MARK + '<span class="logo-word">testpoint</span></a>' +
+      '<a class="logo" href="index.html" aria-label="Ferret home">' + MARK + wordmark('#14151a') + '</a>' +
       '<nav class="nav">' + nav.map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === on ? ' class="on"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
       '<button class="search" id="open-search" aria-label="Search">' + TP.ic('search', 'ic-s') + '<span class="ph" id="ph">Search gadgets</span><span class="go">' + TP.ic('search') + '</span></button>' +
       '<div class="hdr-r">' +
@@ -117,11 +137,11 @@
   }
   function footer() {
     return '<footer class="ftr"><div class="in"><div class="ftr-top">' +
-      '<div><a class="logo" href="index.html">' + MARK.replace('#14151a', '#2a2c33') + '<span class="logo-word">testpoint</span></a><p>Gadgets for people who open things. Picked, tested and packed by two people in Brugg, Switzerland.</p></div>' +
+      '<div><a class="logo" href="index.html" aria-label="Ferret home"><span class="mark-chip">' + MARK + '</span>' + wordmark('#ffffff') + '</a><p>Gadgets for people who open things. Ferret out what is inside. Picked, tested and packed by two people in Brugg, Switzerland.</p></div>' +
       '<div><h5>Shop</h5><ul>' + TP.categories.map(function (c) { return '<li><a href="shop.html?cat=' + c.id + '">' + c.name + '</a></li>'; }).join('') + '</ul></div>' +
       '<div><h5>Help</h5><ul><li><a href="cart.html">Cart &amp; checkout</a></li><li><a href="compare.html">Compare gadgets</a></li><li>Shipping with Swiss Post</li><li>30-day returns</li></ul></div>' +
-      '<div><h5>Testpoint</h5><ul><li>Brugg AG, Switzerland</li><li>Mon–Fri, 08:00–16:00</li><li>TWINT or invoice</li></ul></div>' +
-      '</div><div class="ftr-base"><span>© 2026 Testpoint · Demo shop, no real orders · Prices incl. 8.1 % VAT</span><span>Use radio and RFID tools only on what you own or may test.</span></div></div></footer>';
+      '<div><h5>Ferret</h5><ul><li>Brugg AG, Switzerland</li><li>Mon–Fri, 08:00–16:00</li><li>TWINT or invoice</li></ul></div>' +
+      '</div><div class="ftr-base"><span>© 2026 Ferret · Demo shop, no real orders · Prices incl. 8.1 % VAT</span><span>Use radio and RFID tools only on what you own or may test.</span></div></div></footer>';
   }
 
   /* ---------- drawer + palette shell ---------- */

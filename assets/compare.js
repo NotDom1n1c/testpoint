@@ -10,7 +10,7 @@
   }
   function render() {
     var ids = TP.store.cmp().filter(TP.byId), ps = ids.map(TP.byId);
-    $('#cmp-n').textContent = ps.length + '/3';
+    $('#cmp-n').textContent = ps.length + ' of 3';
     if (!ps.length) {
       $('#cmp-root').innerHTML = '<div class="empty"><h3 class="display">Pick two or three gadgets.</h3><p>Or start with a classic:</p>' +
         '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="pill" href="compare.html?ids=flipper-zero,t-embed-cc1101">Flipper Zero vs T-Embed</a><a class="pill" href="compare.html?ids=pm3-easy,pm3-rdv4,chameleon-ultra">Proxmark Easy vs RDV4 vs Chameleon</a><a class="pill" href="compare.html?ids=hackrf-one,rtl-sdr-v4">HackRF vs RTL-SDR</a></div>' +

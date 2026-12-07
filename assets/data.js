@@ -277,7 +277,7 @@ TP.products = [
     ]
   },
   {
-    id: 'logic-8', sku: 'TP-0410', name: 'Logic Analyzer 8CH', maker: 'Testpoint basics', cat: 'bench',
+    id: 'logic-8', sku: 'TP-0410', name: 'Logic Analyzer 8CH', maker: 'Ferret basics', cat: 'bench',
     price: 15, stock: 120,
     tagline: 'Eight channels at 24 MHz for decoding serial buses in PulseView.',
     about: 'The cheapest useful tool on any electronics bench. This FX2-based analyzer captures eight digital channels at up to 24 MHz and works with the free sigrok / PulseView software, which decodes UART, SPI, I²C, CAN and dozens of other protocols. Pair it with a Bus Pirate and you can see as well as talk.',
