@@ -23,11 +23,12 @@
   $('#hero .bgA').style.opacity = 1;
   $('#hero-link').href = 'product.html?id=' + HERO[0].id;
   $('#hero-link').firstChild.nodeValue = HERO[0].name + ' · ' + TP.chf(HERO[0].price) + ' ';
-  function go(i) { cur = i; paint(i); if (stage) stage.set(HERO[i]); schedule(); }
+  function go(i) { cur = i; TP.heroProduct = HERO[i]; paint(i); if (stage) stage.set(HERO[i]); schedule(); document.dispatchEvent(new Event('tp:hero')); }
+  TP.heroProduct = HERO[0];
   function schedule() { clearTimeout(timer); if (auto) timer = setTimeout(function () { if (!document.hidden) go((cur + 1) % HERO.length); else schedule(); }, 7000); }
   $('#picker').addEventListener('click', function (e) { var b = e.target.closest('.pick'); if (b) { auto = false; go(+b.dataset.i); } });
   $('#hero-canvas').addEventListener('pointerdown', function () { auto = false; clearTimeout(timer); });
-  when3(function () { stage = TP3.stage($('#hero-canvas'), HERO[cur], { zoom: 1.02, elev: 30, yaw: -0.5 }); });
+  when3(function () { stage = TP3.stage($('#hero-canvas'), HERO[cur], { zoom: 1.02, elev: 30, yaw: -0.5 }); TP.heroStage = stage; });
   schedule();
 
   /* ---------- category tiles ---------- */

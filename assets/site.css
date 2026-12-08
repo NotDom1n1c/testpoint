@@ -595,3 +595,7 @@ canvas.circuit { position: fixed; top: 0; z-index: 41; pointer-events: none; dis
 /* tabs: room for the active ring (was clipped by the scroll container) */
 .tabs { padding: 7px 7px 7px; margin: -7px -7px -7px; }
 @media (max-width: 860px) { .tabs { margin: -7px calc(var(--gut) * -1); padding: 7px var(--gut); } }
+
+/* mobile: the wide tab row must not stretch the bar (it pushed Sort off-screen) */
+.bar > * { min-width: 0; }
+.tabs { max-width: 100%; }

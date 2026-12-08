@@ -331,7 +331,7 @@ function stage(el, p, opts = {}) {
     r.render(st.scene, cam);
   })(last);
   set(p); size();
-  return { set, size, el, destroy() { alive = false; r.dispose(); } };
+  return { set, size, el, get yaw() { return yaw; }, get tilt() { return tilt; }, destroy() { alive = false; r.dispose(); } };
 }
 
 window.TP3 = { shot, fill, stage, buildModel };

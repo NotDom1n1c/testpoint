@@ -308,8 +308,15 @@
   };
 
   /* shared product card */
+  TP.tech = document.documentElement.classList.contains('tech');
+  /* tech variant only: a data strip on every card (part no, chip, main frequency, status LED) */
+  TP.metaStrip = function (p) {
+    if (!TP.tech) return '';
+    var f = p.bands.length ? TP.fmtHz(p.bands[0][0] === p.bands[0][1] ? p.bands[0][0] : p.bands[0][0]) : 'NO RF';
+    return '<span class="meta"><b>' + p.sku.replace('TP-', 'FR-') + '</b><span>' + p.chip + '</span><span>' + f + '</span><i class="led' + (p.stock <= 5 ? ' low' : '') + '"></i></span>';
+  };
   TP.card = function (p) {
-    return '<article class="card"><a class="card-img ' + TP.world(p) + '" href="product.html?id=' + p.id + '" aria-label="' + TP.esc(p.name) + '">' + TP.shot(p) + '</a>' +
+    return '<article class="card"><a class="card-img ' + TP.world(p) + '" href="product.html?id=' + p.id + '" aria-label="' + TP.esc(p.name) + '">' + TP.shot(p) + TP.metaStrip(p) + '</a>' +
       '<div class="card-top">' + (p.isNew ? '<span class="badge-new">NEW</span>' : '') + '<button class="wish" data-wish="' + p.id + '" aria-label="Save ' + TP.esc(p.name) + '">' + TP.ic('heart') + '</button></div>' +
       '<div class="card-body"><span class="maker">' + p.maker + '</span><a class="name" href="product.html?id=' + p.id + '">' + p.name + '</a>' +
       '<div class="row"><span class="price">' + TP.chf(p.price) + '</span>' + TP.stockHTML(p) + '</div>' +

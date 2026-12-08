@@ -35,7 +35,7 @@
     '<section class="sec"><div class="sec-h"><h2 class="display">Goes well with.</h2></div><div class="grid">' + related.map(TP.card).join('') + '</div></section>';
 
   function when3(fn) { if (window.TP3) fn(); else document.addEventListener('tp3ready', fn, { once: true }); }
-  when3(function () { TP3.stage($('#pd-canvas'), p, { zoom: 1.32, elev: 34, yaw: -0.45 }); });
+  when3(function () { TP.pdStage = TP3.stage($('#pd-canvas'), p, { zoom: 1.32, elev: 34, yaw: -0.45 }); });
   var qi = $('#qty input');
   function setQ(n) { n = Math.max(1, Math.min(p.stock, n || 1)); qi.value = n; $('#buy').dataset.q = n; }
   $('#qty').addEventListener('click', function (e) { var b = e.target.closest('[data-q]'); if (b) setQ(+qi.value + +b.dataset.q); });
