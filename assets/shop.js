@@ -66,7 +66,10 @@
     $('#sort').value = S.sort;
     pills(); panel(); active();
     $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === (S.cat ? 'shop.html?cat=' + S.cat : 'shop.html')); });
-    $('#results').innerHTML = list.length ? '<div class="grid">' + list.map(TP.card).join('') + '</div>' :
+    var listing = TP.tech
+      ? '<div class="ihead"><span>No.</span><span>Device</span><span>Category</span><span>Chip</span><span>Frequency, 100 kHz – 7 GHz</span><span>Stock</span><span>Price</span><span></span></div><div class="ilist shop">' + list.map(function (p) { return TP.indexRow(p, TP.products.indexOf(p)); }).join('') + '</div>'
+      : '<div class="grid">' + list.map(TP.card).join('') + '</div>';
+    $('#results').innerHTML = list.length ? listing :
       '<div class="empty"><h3 class="display">Nothing matches.</h3><p>' + (S.wish ? 'Your wishlist is empty. Tap the heart on any gadget to save it.' : 'Try removing a filter.') + '</p><button class="btn sm" id="empty-clear">Show all gadgets<span class="knob">' + TP.ic('arrow') + '</span></button></div>';
     var ec = $('#empty-clear'); if (ec) ec.onclick = clearAll;
     TP.syncMarks(); TP.refresh();

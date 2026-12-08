@@ -108,7 +108,8 @@
       '<g transform="translate(13.6 10.6) scale(.94)" fill="' + letter + '" fill-rule="evenodd"><path d="M0 0H12L15 3V5H5V20H2.6L0 17.4ZM6.4 8.6H13V12.6H6.4Z"/></g>' +
       '<circle cx="29.6" cy="29.4" r="2.2" fill="#ff4a1f"/></svg>';
   }
-  var MARK = chipMark('#14151a', '#ffffff');
+  var DARK = document.documentElement.classList.contains('tech');
+  var MARK = DARK ? chipMark('#f4f4f5', '#09090b') : chipMark('#14151a', '#ffffff');
   var GL = {
     F: [15, 'M0 0H12L15 3V5H5V20H2.6L0 17.4ZM6.4 8.6H13V12.6H6.4Z'],
     E: [16, 'M0 0H13L16 3V5H5V15H16V20H2.6L0 17.4ZM6.4 7.7H14V12.3H6.4Z'],
@@ -127,7 +128,7 @@
     var cat = new URLSearchParams(location.search).get('cat');
     var on = page === 'shop' && cat ? cat : page;
     return '<header class="hdr" id="hdr-el"><div class="wrap">' +
-      '<a class="logo" href="index.html" aria-label="Ferret home">' + MARK + wordmark('#14151a') + '</a>' +
+      '<a class="logo" href="index.html" aria-label="Ferret home">' + MARK + wordmark(DARK ? '#f4f4f5' : '#14151a') + '</a>' +
       '<nav class="nav">' + nav.map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === on ? ' class="on"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
       '<button class="search" id="open-search" aria-label="Search">' + TP.ic('search', 'ic-s') + '<span class="ph" id="ph">Search gadgets</span><span class="go">' + TP.ic('search') + '</span></button>' +
       '<div class="hdr-r">' +
@@ -309,6 +310,26 @@
 
   /* shared product card */
   TP.tech = document.documentElement.classList.contains('tech');
+  /* index row (dark showroom design): one product per row with a mini frequency bar on a log scale */
+  TP.freqBar = function (p) {
+    var LO = 5, HI = Math.log10(7e9), x = function (hz) { return (Math.log10(hz) - LO) / (HI - LO) * 100; };
+    if (!p.bands.length) return '<span class="fq none">no radio</span>';
+    return '<span class="fq">' + p.bands.map(function (b) {
+      var l = x(b[0]), r = x(b[1]), w = Math.max(r - l, 1.6);
+      return '<i class="' + b[2] + '" style="left:' + Math.min(l, 98.4) + '%;width:' + w + '%"></i>';
+    }).join('') + '</span>';
+  };
+  TP.indexRow = function (p, i) {
+    return '<a class="irow" href="product.html?id=' + p.id + '" data-id="' + p.id + '" style="--cc:' + TP.catColor[p.cat] + '">' +
+      '<span class="in">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<span class="nm"><b>' + p.name + '</b><em>' + p.maker + '</em></span>' +
+      '<span class="ct"><i></i>' + TP.catName(p.cat) + '</span>' +
+      '<span class="cp">' + p.chip + '</span>' +
+      TP.freqBar(p) +
+      '<span class="st' + (p.stock <= 5 ? ' low' : '') + '">' + (p.stock <= 5 ? p.stock + ' left' : p.stock + ' pcs') + '</span>' +
+      '<span class="pr">' + TP.chf(p.price) + '</span>' +
+      '<button class="add" data-add="' + p.id + '" aria-label="Add ' + TP.esc(p.name) + ' to cart">' + TP.ic('plus') + '</button></a>';
+  };
   /* tech variant only: a data strip on every card (part no, chip, main frequency, status LED) */
   TP.metaStrip = function (p) {
     if (!TP.tech) return '';

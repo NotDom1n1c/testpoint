@@ -8,57 +8,64 @@
 <meta name="description" content="Ferret: a small Swiss shop for RFID tools, software defined radios, ESP32 handhelds and bench gear.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=Martian+Mono:wdth,wght@75..112.5,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=38">
-<link rel="stylesheet" href="../assets/tech.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=39">
+<link rel="stylesheet" href="../assets/tech.css?v=13">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%2314151a'%3E%3Crect x='8.8' y='0' width='2.8' height='5' rx='.7'/%3E%3Crect x='8.8' y='35' width='2.8' height='5' rx='.7'/%3E%3Crect x='0' y='8.8' width='5' height='2.8' rx='.7'/%3E%3Crect x='35' y='8.8' width='5' height='2.8' rx='.7'/%3E%3Crect x='15.3' y='0' width='2.8' height='5' rx='.7'/%3E%3Crect x='15.3' y='35' width='2.8' height='5' rx='.7'/%3E%3Crect x='0' y='15.3' width='5' height='2.8' rx='.7'/%3E%3Crect x='35' y='15.3' width='5' height='2.8' rx='.7'/%3E%3Crect x='21.8' y='0' width='2.8' height='5' rx='.7'/%3E%3Crect x='21.8' y='35' width='2.8' height='5' rx='.7'/%3E%3Crect x='0' y='21.8' width='5' height='2.8' rx='.7'/%3E%3Crect x='35' y='21.8' width='5' height='2.8' rx='.7'/%3E%3Crect x='28.3' y='0' width='2.8' height='5' rx='.7'/%3E%3Crect x='28.3' y='35' width='2.8' height='5' rx='.7'/%3E%3Crect x='0' y='28.3' width='5' height='2.8' rx='.7'/%3E%3Crect x='35' y='28.3' width='5' height='2.8' rx='.7'/%3E%3C/g%3E%3Cpath d='M10 4H31Q36 4 36 9V31Q36 36 31 36H9Q4 36 4 31V10Z' fill='%2314151a'/%3E%3Cg transform='translate%2813.6 10.6%29 scale%28.94%29' fill='%23fff' fill-rule='evenodd'%3E%3Cpath d='M0 0H12L15 3V5H5V20H2.6L0 17.4ZM6.4 8.6H13V12.6H6.4Z'/%3E%3C/g%3E%3Ccircle cx='29.6' cy='29.4' r='2.2' fill='%23ff4a1f'/%3E%3C/svg%3E">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body data-page="home">
 <div id="hdr"></div>
-<main class="wrap">
-  <section class="hero">
-    <div class="hero-tile" id="hero">
-      <div class="bgA"></div><div class="bgB" style="opacity:0"></div>
-      <div class="hero-text">
-        <span class="chip" style="align-self:flex-start"><i></i><span id="disp"></span></span>
-        <h1 class="display">Gadgets for people who open things.</h1>
-        <p class="lede">RFID tools, radios, pocket computers and bench gear. Tested in Switzerland, shipped from Brugg.</p>
-        <div class="hero-cta">
-          <a class="btn" href="shop.html">Shop all gadgets<span class="knob"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          <a class="link" id="hero-link" href="#">Details<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
+<main class="wrap sr-main">
+  <section class="sr" id="sr">
+    <div class="sr-glow" id="sr-glow"></div>
+    <div class="sr-canvas" id="sr-canvas"></div>
+    <div class="sr-ui">
+      <div class="sr-left">
+        <span class="eyebrow"><i></i>Ferret showroom &middot; <span id="sr-count"></span></span>
+        <h1 class="sr-h1">Hardware for people who open things.</h1>
+        <div class="sr-card" id="sr-card"></div>
       </div>
-      <div class="hero-stage">
-        <div class="hero-canvas" id="hero-canvas"></div>
-        <div class="drag-hint"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></i>Drag to turn</div>
-        <div class="picker" id="picker"></div>
+      <div class="sr-nav">
+        <button class="sr-arrow" id="sr-prev" aria-label="Previous device"><svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <div class="sr-ticks" id="sr-ticks"></div>
+        <button class="sr-arrow" id="sr-next" aria-label="Next device"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
+      <span class="sr-hint">Drag to turn &middot; &larr; &rarr; to switch</span>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="sec-h"><div><h2 class="display">Find your gadget.</h2><p>Four shelves, from card readers to soldering irons.</p></div></div>
-    <div class="cats" id="cats"></div>
+  <section class="blk" id="index">
+    <div class="blk-h"><span class="idx">01</span><h2>The index</h2><p>Every device on one sheet. Hover a row to see it.</p></div>
+    <div class="ifilters" id="ifilters"></div>
+    <div class="ihead"><span>No.</span><span>Device</span><span>Category</span><span>Chip</span><span>Frequency, 100 kHz &ndash; 7 GHz</span><span>Stock</span><span>Price</span><span></span></div>
+    <div class="ilist" id="ilist"></div>
   </section>
 
-  <section class="sec">
-    <div class="sec-h"><div><h2 class="display">Popular right now.</h2></div><a class="link" href="shop.html">See all gadgets<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="grid" id="popular"></div>
+  <section class="blk">
+    <div class="blk-h"><span class="idx">02</span><h2>Four shelves</h2><p>Pick a shelf.</p></div>
+    <div class="bands" id="bands"></div>
   </section>
 
-  <section class="trust">
-    <div><span class="ti"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg></span><p style="margin:0"><b>Ships the same day</b><span>Order by 16:00, free from CHF 100.</span></p></div>
-    <div><span class="ti"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></span><p style="margin:0"><b>30-day returns</b><span>Unused gadgets can come back, no questions.</span></p></div>
-    <div><span class="ti"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><p style="margin:0"><b>Tested before it ships</b><span>Every device is powered on and flashed once.</span></p></div>
+  <section class="blk">
+    <div class="blk-h"><span class="idx">03</span><h2>Frequency map</h2><p>Move across the map to see which devices work at that frequency.</p></div>
+    <div class="fmap" id="fmap"></div>
+  </section>
+
+  <section class="specs-strip">
+    <div><b id="ss-dev"></b><span>devices on the shelf</span></div>
+    <div><b id="ss-units"></b><span>units in stock</span></div>
+    <div><b>16:00</b><span>daily dispatch cut-off</span></div>
+    <div><b>30</b><span>days to return</span></div>
   </section>
 </main>
+<div class="ptip" id="ptip"></div>
 <div id="ftr"></div>
 <script src="../assets/data.js?v=37"></script>
 <script src="../assets/app.js?v=37"></script>
 <script src="../assets/circuit.js?v=37"></script>
-<script src="../assets/tech.js?v=2"></script>
-<script src="../assets/home.js?v=37"></script>
+<script src="../assets/tech.js?v=10"></script>
 <script type="module" src="../assets/three3d.js?v=37"></script>
+<script type="module" src="../assets/tech-home.js?v=14"></script>
 </body>
 </html>

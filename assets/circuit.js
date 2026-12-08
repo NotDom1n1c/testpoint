@@ -6,7 +6,7 @@
   var TP = window.TP;
   if (/nocircuit/.test(location.search)) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var INK = [20, 21, 26], SIG = [255, 74, 31];
+  var INK = document.documentElement.classList.contains('tech') ? [228, 228, 232] : [20, 21, 26], SIG = [255, 74, 31];
   var PITCH = 32, TH = 8, GAP = 18, RAIL = 4;
   var cv = {}, ctx = {}, geo = null, active = false, raf = 0, lastY = -1, dirty = true;
   var lit = { left: {}, right: {} }, hoverRange = null, climbs = [], flickT = 0;
