@@ -591,3 +591,7 @@ img.shot.ready { opacity: 1; transform: none; }
 
 /* circuit side areas */
 canvas.circuit { position: fixed; top: 0; z-index: 41; pointer-events: none; display: none; }
+
+/* tabs: room for the active ring (was clipped by the scroll container) */
+.tabs { padding: 7px 7px 7px; margin: -7px -7px -7px; }
+@media (max-width: 860px) { .tabs { margin: -7px calc(var(--gut) * -1); padding: 7px var(--gut); } }

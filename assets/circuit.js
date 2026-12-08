@@ -21,7 +21,7 @@
       gw: gw, right: r.right - pad, W: innerWidth, H: innerHeight,
       top: hdr ? hdr.offsetHeight + 14 : 90,
       docH: ftr ? ftr.getBoundingClientRect().top + scrollY - 30 : document.documentElement.scrollHeight,
-      L: Math.round(Math.max(30, Math.min(132, (gw - GAP) * 0.42)))
+      L: Math.round(Math.max(28, Math.min(52, (gw - GAP) * 0.3)))
     };
   }
   function setup() {
